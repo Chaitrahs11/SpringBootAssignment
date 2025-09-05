@@ -35,6 +35,8 @@ public class BookServiceImpl implements BookService {
     }
 
 
+
+
     @Override
     public boolean deleteBook(int id) {
         Optional<Book> book=bookRepository.findById(id);
@@ -43,6 +45,26 @@ public class BookServiceImpl implements BookService {
             return true;
         }
         throw new ResourceNotFoundException("Book with id"+id+ "not found ");
+    }
+
+    @Override
+    public Book updateBook(int id, Book bookDetails) {
+        Optional<Book> existingBookOpt = bookRepository.findById(id);
+
+        if (existingBookOpt.isPresent()) {
+            Book existingBook = existingBookOpt.get();
+
+            // Update fields
+            existingBook.setTitle(bookDetails.getTitle());
+            existingBook.setAuthor(bookDetails.getAuthor());
+            existingBook.setIsbn(bookDetails.getIsbn());
+            existingBook.setBarrowed(bookDetails.isBarrowed());
+            // Add more setters if your Book model has more fields
+
+            return bookRepository.save(existingBook);
+        }
+
+        throw new ResourceNotFoundException("Book with id " + id + " not found ");
     }
 
     @Override

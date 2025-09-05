@@ -1,5 +1,6 @@
 package com.example.LibraryManagement.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -19,5 +20,6 @@ public class Book {
     private String title;
     private String author;
     private String isbn;
+    @JsonProperty("isBarrowed")
     private boolean isBarrowed;
 }

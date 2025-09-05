@@ -57,6 +57,11 @@ public class BookServiceInMemory implements BookService {
     }
 
     @Override
+    public Book updateBook(int id, Book bookDetails) {
+        return null;
+    }
+
+    @Override
     public Book barrowBook(int id) {
         Book book = getBookById(id);
         if (book.isBarrowed()) {

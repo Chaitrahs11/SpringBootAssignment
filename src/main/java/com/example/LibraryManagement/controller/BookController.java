@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Optional;
 
+
+@CrossOrigin(origins = "http://localhost:4200")
 @RestController
 @RequestMapping("/api/book")
 public class BookController {
@@ -44,6 +46,12 @@ public class BookController {
         }
     }
 
+    @PutMapping("/{id}/update")
+    public ResponseEntity<Book> updateTodo(@PathVariable int id, @RequestBody Book book){
+
+        return new ResponseEntity<Book>(bookService.updateBook(id,book), HttpStatus.OK);
+    }
+
     @PutMapping("/{id}/borrow")
     public ResponseEntity<Book> borrowBook(@PathVariable int id) {
         logger.info("Book succesfully barrowed");
@@ -51,11 +59,7 @@ public class BookController {
 
     }
 
-    @PutMapping("/{id}/return")
-    public ResponseEntity<Book> returnBook(@PathVariable int id) {
 
-        return new ResponseEntity<>(bookService.returnBook(id), HttpStatus.OK);
-    }
 
 
     @DeleteMapping("/{id}")
@@ -63,5 +67,12 @@ public class BookController {
         bookService.deleteBook(id);
         return new ResponseEntity<>("removed succesfully", HttpStatus.OK);
 
+    }
+
+
+    @PutMapping("/{id}/return")
+    public ResponseEntity<Book> returnBook(@PathVariable int id) {
+
+        return new ResponseEntity<>(bookService.returnBook(id), HttpStatus.OK);
     }
 }

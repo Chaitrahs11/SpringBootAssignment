@@ -11,6 +11,9 @@ public interface BookService {
     List<Book> getAllBook();
     Book getBookById(int id);
     boolean deleteBook(int id);
+
+    Book updateBook(int id, Book bookDetails);
+
     Book barrowBook(int id);
     Book returnBook(int id);
 
